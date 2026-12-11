@@ -1,0 +1,21 @@
+# Edits to /usr/local/apache2/conf/httpd.conf for the CVE-2021-41773 lab target.
+# Apache 2.4.49 built from source. These settings are intentionally insecure and
+# are only for the isolated victim VM.
+
+# 1. Set the server name to the victim's lab address.
+ServerName 10.0.50.20:80
+
+# 2. In the first <Directory /> block, change the access control to "granted".
+#    This is the misconfiguration that exposes the filesystem to path traversal.
+<Directory />
+    AllowOverride none
+    Require all granted
+</Directory>
+
+# 3. Enable mod_cgid (needed for the RCE variant of the CVE).
+#    Uncomment this line; it sits inside <IfModule !mpm_prefork_module>.
+LoadModule cgid_module modules/mod_cgid.so
+
+# Test the config and confirm the modules:
+#   sudo /usr/local/apache2/bin/httpd -t
+#   /usr/local/apache2/bin/httpd -v   # Server version: Apache/2.4.49 (Unix)

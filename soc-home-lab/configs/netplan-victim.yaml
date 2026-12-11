@@ -1,0 +1,18 @@
+# /etc/netplan/01-lab.yaml on the Ubuntu victim.
+# Static address on the lab network. Spaces only, no tabs.
+#   sudo chmod 600 /etc/netplan/01-lab.yaml
+#   sudo netplan apply
+# Interface name (ens33 here) may differ; check with: ip -br link
+
+network:
+  version: 2
+  renderer: networkd
+  ethernets:
+    ens33:
+      dhcp4: false
+      addresses: [10.0.50.20/24]
+      routes:
+        - to: default
+          via: 10.0.50.2
+      nameservers:
+        addresses: [8.8.8.8, 8.8.4.4]

@@ -1,0 +1,18 @@
+# /etc/systemd/system/apache2449.service
+# Starts the source-built Apache 2.4.49 at boot on the victim VM.
+#   sudo systemctl daemon-reload
+#   sudo systemctl enable --now apache2449
+
+[Unit]
+Description=Apache 2.4.49 (source build, lab target)
+After=network.target
+
+[Service]
+Type=forking
+ExecStart=/usr/local/apache2/bin/apachectl start
+ExecStop=/usr/local/apache2/bin/apachectl stop
+ExecReload=/usr/local/apache2/bin/apachectl graceful
+PIDFile=/usr/local/apache2/logs/httpd.pid
+
+[Install]
+WantedBy=multi-user.target
